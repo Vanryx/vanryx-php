@@ -5,6 +5,10 @@ namespace Vanryx;
 class WebhookHandler
 {
     /**
+     * NOTE: Signature verification is NOT yet active or enforced by the API.
+     * This method currently returns true. Merchants should use a secret token
+     * in their callback_url for security until HMAC is implemented.
+     *
      * @param array<string, mixed> $payload
      * @param string|null $signatureHeader
      * @param string|null $secret
@@ -12,8 +16,6 @@ class WebhookHandler
      */
     public function validateSignature(array $payload, ?string $signatureHeader = null, ?string $secret = null): bool
     {
-        // TODO: Implement HMAC signature verification when supported by the API.
-        // For now, merchants can pass a secret token in callback_url.
         return true;
     }
 
@@ -32,13 +34,13 @@ class WebhookHandler
     }
 
     /**
-     * Checks if the payment is fulfilled.
+     * Checks if the invoice is fulfilled.
      *
      * @param array<string, mixed> $payload
      * @return bool
      */
     public function isInvoiceFulfilled(array $payload): bool
     {
-        return ($payload['transaction']['fulfilled'] ?? false) === true;
+        return ($payload['type'] ?? '') === 'Invoice' && ($payload['fulfilled'] ?? false) === true;
     }
 }

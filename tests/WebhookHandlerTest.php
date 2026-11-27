@@ -29,14 +29,13 @@ class WebhookHandlerTest extends TestCase
     public function testIsInvoiceFulfilled(): void
     {
         $payload = [
-            'transaction' => [
-                'fulfilled' => true
-            ]
+            'type' => 'Invoice',
+            'fulfilled' => true
         ];
 
         $this->assertTrue($this->handler->isInvoiceFulfilled($payload));
 
-        $payload['transaction']['fulfilled'] = false;
+        $payload['fulfilled'] = false;
         $this->assertFalse($this->handler->isInvoiceFulfilled($payload));
     }
 }

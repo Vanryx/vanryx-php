@@ -24,11 +24,11 @@ $invoice = $client->payment->createInvoice([
 // Create a static address
 $address = $client->payment->createStaticAddress([
     'to_currency' => 'BTC',
-    'network' => 'bitcoin'
+    'network' => 'BTC'
 ]);
 
 // Get swap rate
-$rate = $client->swap->getRate('BTC', 'USD');
+$rate = $client->swap->getRate('XRP', 'USD');
 ```
 
 ## Webhooks
