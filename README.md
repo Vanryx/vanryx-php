@@ -2,7 +2,7 @@
 
 Vanryx is a modern **Crypto Payment Gateway & Wallet** designed for high-performance commerce. This official SDK provides a simple, type-safe interface for integrating Vanryx payments, swaps, and webhooks into your PHP applications.
 
-[Vanryx.com](https://vanryx.com) • [Dashboard](https://app.vanryx.com) • [API Documentation](https://docs.vanryx.com) • [X (Twitter)](https://x.com/vanryxpay) • [YouTube](https://www.youtube.com/@vanryxpay)
+[Vanryx.com](https://vanryx.com) • [Dashboard](https://app.vanryx.com) • [API Documentation](https://docs.vanryx.com)
 
 ## Core Highlights
 - **Competitive Fees:** Starting from 0.5% for transactions.
